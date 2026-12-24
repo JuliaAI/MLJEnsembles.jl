@@ -348,6 +348,11 @@ function EnsembleModel(
         atom = model
     end
 
+    if atom isa Type{<:MMI.Model}
+        throw(ArgumentError(
+            "Expected a model instance but got `$atom`, which is a model type."))
+    end
+
     arguments = (
         atom,
         atomic_weights,
