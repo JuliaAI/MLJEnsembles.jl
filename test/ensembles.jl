@@ -177,8 +177,8 @@ predict(ensemble_model, fitresult, MLJEnsembles.selectrows(X, test))
 @test EnsembleModel(model=ConstantRegressor()) isa Probabilistic
 @test EnsembleModel(model=DeterministicConstantRegressor()) isa Deterministic
 
-@test_throws ArgumentError EnsembleModel(ConstantClassifier)
-@test_throws ArgumentError EnsembleModel(model=ConstantClassifier)
+@test_throws MLJEnsembles.err_model_type(ConstantClassifier) EnsembleModel(ConstantClassifier)
+@test_throws MLJEnsembles.err_model_type(ConstantClassifier) EnsembleModel(model=ConstantClassifier)
 
 @testset "further test of sample weights" begin
     ## Note: This testset also indirectly tests for compatibility with the data-front end
