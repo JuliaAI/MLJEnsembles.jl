@@ -271,6 +271,9 @@ const ERR_MODEL_UNSPECIFIED = ArgumentError(
 const ERR_TOO_MANY_ARGUMENTS = ArgumentError(
     "At most one non-keyword argument, a model, allowed. ")
 
+err_model_type(atom) = ArgumentError(
+    "Expected a model instance but got `$atom`, which is a model type.")
+
 
 """
     EnsembleModel(model,
@@ -346,6 +349,10 @@ function EnsembleModel(
     else
         model === nothing && throw(ERR_MODEL_UNSPECIFIED)
         atom = model
+    end
+
+    if atom isa Type{<:MMI.Model}
+        throw(err_model_type(atom))
     end
 
     arguments = (
